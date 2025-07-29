@@ -1,0 +1,63 @@
+<%= form_with model: post, local: true, html: { id: "post-form" } do |form| %>
+  <% if post.errors.any? %>
+    <div id="error_explanation" class="error-explanation">
+      <h2>
+        <i class="fas fa-exclamation-triangle"></i>
+        <%= pluralize(post.errors.count, "error") %> prohibited this post from being saved:
+      </h2>
+      <ul>
+        <% post.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% else %>
+    <div id="error_explanation" class="error-explanation" style="display: none;">
+      <h2>
+        <i class="fas fa-exclamation-triangle"></i>
+        <span id="error-count">0</span> error(s) prohibited this post from being saved:
+      </h2>
+      <ul id="error-list"></ul>
+    </div>
+  <% end %>
+
+  <!-- Title Field -->
+  <div class="form-group">
+    <%= form.label :title do %>
+      <i class="fas fa-heading"></i>
+      Post Title <span class="required-indicator">*</span>
+    <% end %>
+    <%= form.text_field :title, autofocus: true, id: "post_title", placeholder: "Enter an engaging title for your post...", maxlength: 100 %>
+    <div class="char-counter" id="title-counter">0/100 characters</div>
+  </div>
+
+  <!-- Body Field -->
+  <div class="form-group">
+    <%= form.label :body do %>
+      <i class="fas fa-paragraph"></i>
+      Content <span class="required-indicator">*</span>
+    <% end %>
+    <%= form.text_area :body, rows: 12, id: "post_body", placeholder: "Write your post content here...\n\nYou can use markdown formatting:\n• **bold text**\n• *italic text*\n• [link text](url)\n• # Heading" %>
+    <div class="char-counter" id="body-counter">0 characters</div>
+  </div>
+
+  <!-- Status Field -->
+  <div class="form-group">
+    <%= form.label :status do %>
+      <i class="fas fa-toggle-on"></i>
+      Publication Status
+    <% end %>
+    <%= form.select :status, [["Save as Draft", "draft"], ["Publish Now", "published"]], {}, id: "post_status" %>
+    <div class="status-preview" id="status-preview">
+      <i class="fas fa-edit"></i>
+      This post will be saved as a draft and won't be visible to readers yet.
+    </div>
+  </div>
+
+  <!-- Form Actions -->
+  <div class="form-actions">
+    <%= link_to "Cancel", dashboard_path, class: "btn btn-secondary" %>
+
+    <%= form.submit (post.persisted? ? "Update Post" : "Create Post"), class: "btn btn-primary", id: "submit-btn" %>
+  </div>
+<% end %>

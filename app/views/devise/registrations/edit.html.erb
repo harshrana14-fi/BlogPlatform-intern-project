@@ -1,0 +1,61 @@
+<h2 style="text-align: center; margin-bottom: 30px;">✏️ Edit Your Account</h2>
+
+<div style="max-width: 600px; margin: auto; padding: 30px; background: #f8f8f8; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1);">
+
+  <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
+    <%= render "devise/shared/error_messages", resource: resource %>
+
+    <div class="form-group" style="margin-bottom: 20px;">
+      <%= f.label :email, style: "font-weight: bold;" %><br />
+      <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "form-control", style: "padding: 10px; width: 100%;" %>
+    </div>
+
+    <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
+      <div style="margin-bottom: 15px; color: #ff9800;">
+        ⚠️ Email change pending confirmation: <strong><%= resource.unconfirmed_email %></strong>
+      </div>
+    <% end %>
+
+    <hr>
+
+    <div class="form-group" style="margin-bottom: 20px;">
+      <%= f.label :password, style: "font-weight: bold;" %><br />
+      <%= f.password_field :password, autocomplete: "new-password", class: "form-control", style: "padding: 10px; width: 100%;" %>
+      <% if @minimum_password_length %>
+        <small><%= @minimum_password_length %> characters minimum</small>
+      <% end %>
+    </div>
+
+    <div class="form-group" style="margin-bottom: 20px;">
+      <%= f.label :password_confirmation, style: "font-weight: bold;" %><br />
+      <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "form-control", style: "padding: 10px; width: 100%;" %>
+    </div>
+
+    <div class="form-group" style="margin-bottom: 20px;">
+      <%= f.label :current_password, style: "font-weight: bold;" %><br />
+      <%= f.password_field :current_password, autocomplete: "current-password", class: "form-control", style: "padding: 10px; width: 100%;" %>
+      <small>We need your current password to save changes</small>
+    </div>
+
+    <div style="text-align: center; margin-top: 30px;">
+      <%= f.submit "💾 Save Changes", class: "btn btn-primary", style: "padding: 10px 25px; background-color: #4CAF50; color: white; border: none; border-radius: 5px;" %>
+    </div>
+  <% end %>
+
+  <hr style="margin: 40px 0;">
+
+  <div style="text-align: center;">
+    <h3 style="color: #c62828;">Delete Account</h3>
+    <p>Unhappy? You can permanently delete your account.</p>
+    <%= button_to "🗑️ Cancel My Account", registration_path(resource_name),
+          data: { confirm: "Are you sure you want to cancel your account?" },
+          method: :delete,
+          class: "btn btn-danger",
+          style: "background-color: #f44336; color: white; padding: 10px 20px; border: none; border-radius: 5px;" %>
+  </div>
+
+  <div style="text-align: center; margin-top: 30px;">
+    <%= link_to "← Back to Dashboard", dashboard_path, style: "color: #1a73e8; text-decoration: none;" %>
+  </div>
+
+</div>

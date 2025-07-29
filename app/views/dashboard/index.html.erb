@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard - BlogPlatform</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+      color: #1a1a1a;
+      background: #fafafa;
+      min-height: 100vh;
+    }
+
+    /* Navigation */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      padding: 0.7rem 1.5rem;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .profile-btn {
+      color: #667eea;
+      border: 2px solid #667eea;
+      background: transparent;
+    }
+
+    .profile-btn:hover {
+      background: #667eea;
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+    }
+
+    .logout-btn {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: 2px solid transparent;
+    }
+
+    .logout-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 35px rgba(102, 126, 234, 0.4);
+    }
+
+    /* Main Container */
+    .dashboard-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 120px 2rem 4rem;
+    }
+
+    /* Dashboard Header */
+    .dashboard-header {
+      text-align: center;
+      margin-bottom: 4rem;
+      position: relative;
+    }
+
+    .dashboard-title {
+      font-size: clamp(2.5rem, 4vw, 3.5rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1rem;
+    }
+
+    .dashboard-subtitle {
+      font-size: 1.2rem;
+      color: #666;
+      max-width: 600px;
+      margin: 0 auto 2rem;
+    }
+
+    /* Stats Cards */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    }
+
+    .stat-icon {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 1rem;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: white;
+    }
+
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: #1a1a1a;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      color: #666;
+      font-weight: 500;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+    }
+
+    /* Action Bar */
+    .action-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .new-post-btn {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.3s ease;
+      font-size: 1rem;
+    }
+
+    .new-post-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 35px rgba(102, 126, 234, 0.4);
+    }
+
+    .view-toggles {
+      display: flex;
+      background: white;
+      border-radius: 50px;
+      padding: 0.5rem;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .toggle-btn {
+      padding: 0.7rem 1.5rem;
+      border: none;
+      background: transparent;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 600;
+      color: #666;
+    }
+
+    .toggle-btn.active {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    /* Search and Filter Panel */
+    .filter-panel {
+      background: white;
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+      margin-bottom: 3rem;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .filter-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .filter-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+    }
+
+    .filter-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #1a1a1a;
+    }
+
+    .filter-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      align-items: end;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group label {
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .form-group input {
+      padding: 1rem;
+      border: 2px solid #e0e0e0;
+      border-radius: 12px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      background: #fafafa;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #667eea;
+      background: white;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .filter-actions {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .filter-btn {
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 1rem;
+    }
+
+    .filter-btn.primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    .filter-btn.primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+    }
+
+    .filter-btn.secondary {
+      background: #f44336;
+      color: white;
+    }
+
+    .filter-btn.secondary:hover {
+      background: #d32f2f;
+      transform: translateY(-2px);
+    }
+
+    /* Posts Grid */
+    .posts-container {
+      display: grid;
+      gap: 2rem;
+    }
+
+    .posts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+      gap: 2rem;
+    }
+
+    .posts-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    /* Post Card */
+    .post-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      position: relative;
+    }
+
+    .post-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    }
+
+    .post-header {
+      padding: 2rem;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .post-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 1rem;
+    }
+
+    .status-published {
+      background: rgba(76, 175, 80, 0.1);
+      color: #4CAF50;
+    }
+
+    .status-draft {
+      background: rgba(255, 152, 0, 0.1);
+      color: #FF9800;
+    }
+
+    .post-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 1rem;
+      line-height: 1.3;
+    }
+
+    .post-meta {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      color: #666;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .post-preview {
+      color: #555;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .post-actions {
+      padding: 1.5rem 2rem;
+      background: #fafafa;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      padding: 0.7rem 1.2rem;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    .btn-view {
+      background: #e3f2fd;
+      color: #1976d2;
+    }
+
+    .btn-view:hover {
+      background: #1976d2;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .btn-edit {
+      background: #fff3e0;
+      color: #f57c00;
+    }
+
+    .btn-edit:hover {
+      background: #f57c00;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .btn-delete {
+      background: #ffebee;
+      color: #d32f2f;
+    }
+
+    .btn-delete:hover {
+      background: #d32f2f;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 4rem 2rem;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    }
+
+    .empty-icon {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 2rem;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: white;
+      opacity: 0.8;
+    }
+
+    .empty-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 1rem;
+    }
+
+    .empty-message {
+      color: #666;
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .empty-cta {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .empty-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 35px rgba(102, 126, 234, 0.4);
+    }
+
+    /* Mobile Responsiveness */
+    @media (max-width: 768px) {
+      .dashboard-container {
+        padding: 100px 1rem 2rem;
+      }
+
+      .stats-row {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+      }
+
+      .action-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .filter-form {
+        grid-template-columns: 1fr;
+      }
+
+      .posts-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .post-actions {
+        flex-direction: column;
+      }
+
+      .filter-actions {
+        flex-direction: column;
+      }
+    }
+
+    /* Loading Animation */
+    .loading {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: #fff;
+      animation: spin 1s ease-in-out infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Scrollbar Styling */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+  <%= link_to "BlogPlatform", root_path, class: "logo" %>
+  <div class="nav-links">
+    <%= link_to "Profile", edit_user_registration_path, class: "profile-btn" %>
+    <%= link_to "Logout", destroy_user_session_path, method: :delete, class: "logout-btn" %>
+  </div>
+</nav>
+
+
+  <!-- Dashboard Container -->
+  <div class="dashboard-container">
+    <!-- Dashboard Header -->
+    <div class="dashboard-header">
+      <h1 class="dashboard-title">Your Dashboard</h1>
+      <p class="dashboard-subtitle">Manage your content, track your progress, and engage with your audience all in one place.</p>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-icon">
+          <i class="fas fa-file-alt"></i>
+        </div>
+        <div class="stat-number">12</div>
+        <div class="stat-label">Total Posts</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">
+          <i class="fas fa-eye"></i>
+        </div>
+        <div class="stat-number">1.2K</div>
+        <div class="stat-label">Total Views</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">
+          <i class="fas fa-comments"></i>
+        </div>
+        <div class="stat-number">84</div>
+        <div class="stat-label">Comments</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">
+          <i class="fas fa-heart"></i>
+        </div>
+        <div class="stat-number">256</div>
+        <div class="stat-label">Likes</div>
+      </div>
+    </div>
+
+    <!-- Action Bar -->
+    <div class="action-bar">
+      <!-- Keep your Rails link helper here -->
+      <%= link_to new_post_path, class: "new-post-btn" do %>
+  <i class="fas fa-plus"></i>
+  New Post
+<% end %>
+
+      <div class="view-toggles">
+        <button class="toggle-btn active" id="gridView">
+          <i class="fas fa-th"></i>
+          Grid
+        </button>
+        <button class="toggle-btn" id="listView">
+          <i class="fas fa-list"></i>
+          List
+        </button>
+      </div>
+    </div>
+
+    <!-- Search and Filter Panel -->
+   <div class="filter-panel">
+  <div class="filter-header">
+    <div class="filter-icon">
+      <i class="fas fa-search"></i>
+    </div>
+    <h3 class="filter-title">Search & Filter</h3>
+  </div>
+
+  <%= form_with url: dashboard_path, method: :get, local: true, class: "filter-form" do %>
+    <div class="form-group">
+      <label for="search">Search Posts</label>
+      <%= text_field_tag :search, params[:search], placeholder: "Search by title or content", id: "search" %>
+    </div>
+
+    <div class="form-group">
+      <label for="start_date">From Date</label>
+      <%= date_field_tag :start_date, params[:start_date], id: "start_date" %>
+    </div>
+
+    <div class="form-group">
+      <label for="end_date">To Date</label>
+      <%= date_field_tag :end_date, params[:end_date], id: "end_date" %>
+    </div>
+
+    <div class="filter-actions">
+      <%= submit_tag "Filter", class: "filter-btn primary" %>
+    </div>
+  <% end %>
+
+  <!-- Clear button OUTSIDE the form -->
+  <div class="filter-actions" style="margin-top: 1rem;">
+  <% link_to dashboard_path, class: "filter-btn secondary" do %>
+    <i class="fas fa-times"></i>
+    Clear
+  <% end %>
+</div>
+</div>
+
+
+    <!-- Posts Container -->
+    <div class="posts-container">
+      <!-- Posts will be displayed here - use conditional for @posts.any? -->
+      <!-- <% if @posts.any? %> -->
+      <div class="posts-grid" id="postsGrid">
+        
+        
+       <% @posts.each do |post| %>
+  <div class="post-card">
+    <div class="post-header">
+      <div class="post-status <%= post.status == "published" ? "status-published" : "status-draft" %>">
+        <i class="fas <%= post.status == "published" ? "fa-check-circle" : "fa-edit" %>"></i>
+        <%= post.status.capitalize %>
+      </div>
+
+      <h3 class="post-title"><%= post.title %></h3>
+
+      <div class="post-meta">
+        <div class="meta-item">
+          <i class="fas fa-comments"></i>
+          <span><%= pluralize(post.comments.count, "comment") %></span>
+        </div>
+        <div class="meta-item">
+          <i class="fas fa-calendar"></i>
+          <span><%= post.created_at.strftime("%b %d, %Y") %></span>
+        </div>
+        <div class="meta-item">
+          <i class="fas fa-eye"></i>
+          <span><%= post.views || 0 %> views</span>
+        </div>
+      </div>
+
+      <p class="post-preview"><%= truncate(post.body, length: 200) %></p>
+    </div>
+
+    <div class="post-actions">
+      <%= link_to post_path(post.slug), class: "action-btn btn-view" do %>
+        <i class="fas fa-eye"></i> View
+      <% end %>
+      <%= link_to edit_post_path(post), class: "action-btn btn-edit" do %>
+        <i class="fas fa-edit"></i> Edit
+      <% end %>
+      <%= button_to post_path(post), method: :delete, data: { confirm: "Are you sure?" }, class: "action-btn btn-delete" do %>
+      <i class="fas fa-trash"></i> Delete
+      <% end %>
+
+    </div>
+  </div>
+<% end %>
+ </div>
+  <% else %>
+    <div class="empty-state">
+      <div class="empty-icon"><i class="fas fa-folder-open"></i></div>
+      <h3 class="empty-title">No Posts Found</h3>
+      <p class="empty-message">You haven’t published any posts yet.</p>
+      <%= link_to "Create Your First Post", new_post_path, class: "empty-cta" do %>
+        <i class="fas fa-plus"></i>
+        Create Post
+      <% end %>
+    </div>
+  <% end %>
+</div>
+
+  <script>
+    // View Toggle Functionality
+    const gridViewBtn = document.getElementById('gridView');
+    const listViewBtn = document.getElementById('listView');
+    const postsGrid = document.getElementById('postsGrid');
+
+    gridViewBtn.addEventListener('click', () => {
+      gridViewBtn.classList.add('active');
+      listViewBtn.classList.remove('active');
+      postsGrid.className = 'posts-grid';
+    });
+
+    listViewBtn.addEventListener('click', () => {
+      listViewBtn.classList.add('active');
+      gridViewBtn.classList.remove('active');
+      postsGrid.className = 'posts-list';
+    });
+
+    // Search functionality
+    const searchInput = document.getElementById('search');
+    let searchTimeout;
+
+    searchInput.addEventListener('input', (e) => {
+      clearTimeout(searchTimeout);
+      searchTimeout = setTimeout(() => {
+        const searchTerm = e.target.value.toLowerCase();
+        filterPosts(searchTerm);
+      }, 300);
+    });
+
+    function filterPosts(searchTerm) {
+      const postCards = document.querySelectorAll('.post-card');
+      postCards.forEach(card => {
+        const title = card.querySelector('.post-title').textContent.toLowerCase();
+        const preview = card.querySelector('.post-preview').textContent.toLowerCase();
+        
+        if (title.includes(searchTerm) || preview.includes(searchTerm)) {
+          card.style.display = 'block';
+          card.style.animation = 'fadeIn 0.3s ease';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // Animation on scroll
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, observerOptions);
+
+    // Observe elements for animation
+    document.querySelectorAll('.post-card, .stat-card').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(30px)';
+      el.style.transition = 'all 0.6s ease';
+      observer.observe(el);
+    });
+
+    // Counter animation for stats
+    function animateCounter(element, target) {
+      let current = 0;
+      const increment = target / 50;
+      const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+          current = target;
+          clearInterval(timer);
+        }
+        
+        let displayValue = Math.floor(current);
+        if (target >= 1000) {
+          displayValue = (Math.floor(current / 100) / 10) + 'K';
+        }
+        
+        element.textContent = displayValue;
+      }, 30);
+    }
+
+    // Animate counters when page loads
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        const counters = document.querySelectorAll('.stat-number');
+        const values = [12, 1200, 84, 256];
+        
+        counters.forEach((counter, index) => {
+          animateCounter(counter, values[index]);
+        });
+      }, 500);
+    });
+
+    // Smooth scrolling and navbar effect
+    window.addEventListener('scroll', function() {
+      const navbar = document.querySelector('.navbar');
+      if (window.scrollY > 50) {
+        navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+      } else {
+        navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+      }
+    });
+
+    // Add fade in animation
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      
+      .posts-list .post-card {
+        margin-bottom: 1.5rem;
+      }
+      
+      .posts-list .post-card .post-header {
+        display: flex;
+        align-items: flex-start;
+        gap: 2rem;
+        padding: 2rem;
+      }
+      
+      .posts-list .post-card .post-content {
+        flex: 1;
+      }
+      
+      .posts-list .post-card .post-title {
+        font-size: 1.3rem;
+        margin-bottom: 0.5rem;
+      }
+      
+      .posts-list .post-card .post-preview {
+        margin-bottom: 1rem;
+        font-size: 0.95rem;
+      }
+      
+      .posts-list .post-card .post-actions {
+        padding: 1rem 2rem;
+        border-top: 1px solid #f0f0f0;
+      }
+
+      /* Mobile optimizations */
+      @media (max-width: 768px) {
+        .posts-list .post-card .post-header {
+          flex-direction: column;
+          gap: 1rem;
+        }
+        
+        .stat-card {
+          padding: 1.5rem;
+        }
+        
+        .stat-number {
+          font-size: 2rem;
+        }
+        
+        .dashboard-title {
+          font-size: 2.5rem;
+        }
+        
+        .new-post-btn {
+          padding: 0.8rem 1.5rem;
+          font-size: 0.9rem;
+        }
+        
+        .action-btn {
+          padding: 0.6rem 1rem;
+          font-size: 0.8rem;
+        }
+      }
+
+      /* Dark mode support */
+      @media (prefers-color-scheme: dark) {
+        body {
+          background: #1a1a1a;
+          color: #e0e0e0;
+        }
+        
+        .navbar {
+          background: rgba(26, 26, 26, 0.95);
+          border-bottom-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .post-card, .stat-card, .filter-panel, .empty-state {
+          background: #2d2d2d;
+          border-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .post-title, .stat-number, .filter-title, .empty-title {
+          color: #e0e0e0;
+        }
+        
+        .post-preview, .stat-label, .post-meta {
+          color: #b0b0b0;
+        }
+        
+        .post-actions {
+          background: #242424;
+        }
+        
+        .form-group input {
+          background: #242424;
+          border-color: #404040;
+          color: #e0e0e0;
+        }
+        
+        .form-group input:focus {
+          border-color: #667eea;
+          background: #2d2d2d;
+        }
+      }
+
+      /* Print styles */
+      @media print {
+        .navbar, .action-bar, .filter-panel, .post-actions {
+          display: none;
+        }
+        
+        .post-card {
+          break-inside: avoid;
+          box-shadow: none;
+          border: 1px solid #ddd;
+        }
+        
+        .dashboard-container {
+          padding: 1rem;
+        }
+      }
+
+      /* High contrast mode */
+      @media (prefers-contrast: high) {
+        .post-card, .stat-card {
+          border: 2px solid #333;
+        }
+        
+        .action-btn {
+          border: 1px solid currentColor;
+        }
+      }
+
+      /* Reduced motion */
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+
+    // Add loading states for form submissions
+    document.addEventListener('submit', function(e) {
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+      if (submitBtn) {
+        const originalText = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<span class="loading"></span> Loading...';
+        submitBtn.disabled = true;
+        
+        // Re-enable after 3 seconds (adjust as needed)
+        setTimeout(() => {
+          submitBtn.innerHTML = originalText;
+          submitBtn.disabled = false;
+        }, 3000);
+      }
+    });
+
+    // Keyboard navigation support
+    document.addEventListener('keydown', function(e) {
+      // Alt + N for new post
+      if (e.altKey && e.key === 'n') {
+        e.preventDefault();
+        document.querySelector('.new-post-btn').click();
+      }
+      
+      // Alt + S for search
+      if (e.altKey && e.key === 's') {
+        e.preventDefault();
+        document.getElementById('search').focus();
+      }
+    });
+
+    // Toast notification system (for future use with Rails flash messages)
+    function showToast(message, type = 'info') {
+      const toast = document.createElement('div');
+      toast.className = `toast toast-${type}`;
+      toast.innerHTML = `
+        <i class="fas fa-${type === 'success' ? 'check' : type === 'error' ? 'times' : 'info'}"></i>
+        ${message}
+      `;
+      
+      const toastStyles = `
+        .toast {
+          position: fixed;
+          top: 100px;
+          right: 2rem;
+          background: white;
+          padding: 1rem 1.5rem;
+          border-radius: 12px;
+          box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+          z-index: 9999;
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          font-weight: 600;
+          transform: translateX(400px);
+          transition: transform 0.3s ease;
+        }
+        .toast-success { border-left: 4px solid #4CAF50; color: #4CAF50; }
+        .toast-error { border-left: 4px solid #f44336; color: #f44336; }
+        .toast-info { border-left: 4px solid #2196F3; color: #2196F3; }
+      `;
+      
+      if (!document.querySelector('#toast-styles')) {
+        const styleTag = document.createElement('style');
+        styleTag.id = 'toast-styles';
+        styleTag.textContent = toastStyles;
+        document.head.appendChild(styleTag);
+      }
+      
+      document.body.appendChild(toast);
+      
+      setTimeout(() => {
+        toast.style.transform = 'translateX(0)';
+      }, 100);
+      
+      setTimeout(() => {
+        toast.style.transform = 'translateX(400px)';
+        setTimeout(() => {
+          document.body.removeChild(toast);
+        }, 300);
+      }, 3000);
+    }
+
+    // Example usage for Rails flash messages:
+    // <% if notice %>
+    //   showToast('<%= notice %>', 'success');
+    // <% end %>
+    // <% if alert %>
+    //   showToast('<%= alert %>', 'error');
+    // <% end %>
+  </script>
+</body>
+</html>

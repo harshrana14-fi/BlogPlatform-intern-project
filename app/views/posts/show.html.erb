@@ -1,0 +1,238 @@
+<!-- Post Show Page - app/views/posts/show.html.erb -->
+
+<style>
+  /* Reuse your theme variables */
+  :root {
+    --primary: #7f5af0;
+    --primary-dark: #6346c9;
+    --card-bg: #fff;
+    --background: #f7f8fa;
+    --text-main: #131313;
+    --text-muted: #868686;
+    --btn-gradient: linear-gradient(90deg, #7f5af0 0%, #5746ea 100%);
+    --border: #e3dfff;
+    --box-shadow: 0px 8px 32px rgba(127, 90, 240, 0.07);
+    --like: #fbbc04;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--text-main);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.6;
+    padding: 2rem;
+  }
+
+  .page-container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .post-card, .comments-card, .comment-form-card {
+    background: var(--card-bg);
+    border: 1.5px solid var(--border);
+    border-radius: 18px;
+    box-shadow: var(--box-shadow);
+    padding: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  h1.post-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    color: var(--primary-dark);
+    margin-bottom: 0.5rem;
+  }
+
+  .post-status {
+    font-weight: 600;
+    color: var(--like);
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+  }
+
+  .post-body {
+    white-space: pre-wrap; /* preserve formatting */
+    color: var(--text-main);
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .post-meta {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0;
+  }
+  .post-meta i {
+    color: var(--primary);
+  }
+
+  hr.divider {
+    border: none;
+    border-top: 1.5px solid var(--border);
+    margin: 2rem 0;
+  }
+
+  /* Comments Section */
+  h2.comments-title {
+    color: var(--primary-dark);
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+
+  .comment-item {
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 0;
+  }
+
+  .comment-user {
+    font-weight: 700;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .comment-user i {
+    color: var(--like);
+  }
+
+  .comment-body {
+    margin-bottom: 0.25rem;
+    color: var(--text-main);
+  }
+
+  .comment-time {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  .no-comments {
+    font-style: italic;
+    color: var(--text-muted);
+  }
+
+  /* Comment Form Styling */
+  .comment-form-card {
+    padding: 1.5rem 2rem 2rem;
+  }
+
+  .comment-form label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--primary-dark);
+  }
+
+  .comment-form textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    resize: vertical;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+    background: var(--background);
+    color: var(--text-main);
+  }
+  .comment-form textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: #fff;
+  }
+
+  .comment-form .form-actions {
+    margin-top: 1rem;
+    text-align: right;
+  }
+
+  .btn-primary {
+    background: var(--primary-dark);
+    color: white;
+    padding: 0.8rem 1.5rem;
+    font-weight: 600;
+    font-size: 1rem;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  .btn-primary:hover {
+    background: var(--primary);
+  }
+</style>
+
+<div class="page-container">
+
+    <!-- Go Back Button -->
+  <div style="margin-bottom: 1.5rem;">
+  <%= link_to dashboard_path, class: "btn btn-secondary" do %>
+    <i class="fas fa-arrow-left"></i> Go Back
+  <% end %>
+</div>
+
+  <!-- Post Content -->
+  <article class="post-card" role="article">
+    <h1 class="post-title"><%= @post.title %></h1>
+    <p class="post-status">Status: <%= @post.status.titleize %></p>
+    <section class="post-body">
+      <%= simple_format(@post.body) %>
+    </section>
+    <footer class="post-meta" aria-label="Post author and date">
+      <i class="fas fa-user"></i>
+      <span>Posted by <%= @post.user.email %></span>
+      <span aria-hidden="true">&middot;</span>
+      <i class="fas fa-clock"></i>
+      <time datetime="<%= @post.created_at.iso8601 %>"><%= @post.created_at.strftime("%d %b %Y %H:%M") %></time>
+    </footer>
+  </article>
+
+  <hr class="divider" />
+
+  <!-- Comments Section -->
+  <section class="comments-card" aria-labelledby="comments-heading">
+    <h2 class="comments-title" id="comments-heading">Comments</h2>
+
+    <% if @post.comments.any? %>
+      <% @post.comments.each do |comment| %>
+        <div class="comment-item" role="article" aria-label="Comment from <%= comment.user.email %>">
+          <div class="comment-user">
+            <i class="fas fa-user-circle"></i>
+            <strong><%= comment.user.email %></strong>
+          </div>
+          <p class="comment-body"><%= simple_format(comment.body) %></p>
+          <div class="comment-time" aria-label="Time since comment was posted">
+            <%= time_ago_in_words(comment.created_at) %> ago
+          </div>
+        </div>
+      <% end %>
+    <% else %>
+      <p class="no-comments">No comments yet.</p>
+    <% end %>
+  </section>
+
+  <% if user_signed_in? %>
+    <!-- Comment Form -->
+    <section class="comment-form-card" aria-labelledby="add-comment-heading">
+      <h3 id="add-comment-heading" style="color: var(--primary-dark); font-weight: 700; margin-bottom: 1rem;">Add a Comment</h3>
+      <%= form_with(model: [@post, Comment.new], local: true, html: { class: "comment-form" }) do |form| %>
+        <div>
+          <%= form.label :body, "Your Comment" %>
+          <%= form.text_area :body, rows: 4, placeholder: "Write your comment here..." %>
+        </div>
+        <div class="form-actions">
+          <%= form.submit "Post Comment", class: "btn-primary" %>
+        </div>
+      <% end %>
+    </section>
+  <% else %>
+    <p style="font-style: italic; color: var(--text-muted);">
+      <%= link_to "Sign in", new_user_session_path, style: "color: var(--primary);" %> to add a comment.
+    </p>
+  <% end %>
+</div>
