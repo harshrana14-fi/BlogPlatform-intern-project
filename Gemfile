@@ -19,7 +19,6 @@ gem "jbuilder"
 gem "devise"
 gem 'sidekiq'
 gem 'friendly_id', '~> 5.4.0'
-gem 'pg'
 
 
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
