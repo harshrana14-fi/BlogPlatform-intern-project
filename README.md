@@ -109,7 +109,7 @@ A modern, full-featured Ruby on Rails web application for creating and managing 
 7. **Start the application**
    ```bash
    # Development mode
-   rails server
+   rails server or bin/rails server
    
    # Or with specific port
    rails server -p 3000
@@ -184,16 +184,16 @@ gem 'capybara'                # Integration testing
 
 For testing and demonstration purposes, use these pre-seeded accounts:
 
-| Role         | Email                       | Password    | Abilities                           |
-|--------------|-----------------------------|-------------|-------------------------------------|
-| Super Admin  | admin@demo.com              | password123 | Full system access, user management |
-| User         | jatoliyaharsh8@gmail.com    | 12345678| Read posts, comment, profile            |
+| Role         | Email              | Password    | Abilities                           |
+|--------------|--------------------|-------------|-------------------------------------|
+| Super Admin  | admin (username)   | password123 | Full system access, user management |
+| User         | user@gmail.com     | user123     | Read posts, comment, profile        |
 
 ## 🛠️ Development
 
 ### Available Rails Commands
 ```bash
-rails server                 # Start development server
+rails server   or bin/rails server               # Start development server
 rails console               # Interactive Rails console
 rails generate              # Generate Rails components
 rails db:migrate            # Run pending migrations
