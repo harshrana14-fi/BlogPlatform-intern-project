@@ -90,6 +90,20 @@
         box-shadow: 0 12px 35px rgba(102, 126, 234, 0.4);
       }
 
+      .admin-btn {
+  color: #ff4d4f;
+  border: 2px solid #ff4d4f;
+  background: transparent;
+}
+
+.admin-btn:hover {
+  background: #ff4d4f;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255, 77, 79, 0.3);
+}
+
+
       /* Hero Section */
       .hero {
         min-height: 100vh;
@@ -534,6 +548,7 @@
   <div class="nav-links">
     <%= link_to "Login", new_user_session_path, class: "login-btn" %>
     <%= link_to "Sign Up", new_user_registration_path, class: "signup-btn" %>
+    <%= link_to "Admin Login", admin_login_path, class: "login-btn" %>
   </div>
 </nav>
 

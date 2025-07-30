@@ -11,20 +11,30 @@ Rails.application.routes.draw do
   end
 
   namespace :api do
-    resources :posts, only: [ :index, :show ]
+    resources :posts, only: [:index, :show]
   end
 
-  # Your custom routes
+  # Custom routes
   get "dashboard", to: "dashboard#index", as: "dashboard"
-
   get "home/index"
   root "home#index"
 
   # Posts and nested comments routes
   resources :posts do
-    resources :comments, only: [ :create ]
+    resources :comments, only: [:create]
   end
 
   # Health check
   get "up" => "rails/health#show", as: :rails_health_check
+
+  # ✅ Admin routes (hardcoded login)
+  namespace :admin do
+    get 'login', to: 'sessions#new'
+    post 'login', to: 'sessions#create'
+    delete 'logout', to: 'sessions#destroy'
+
+    resources :posts, only: [:index, :destroy]
+    resources :comments, only: [:destroy]
+    resources :users, only: [:index]
+  end
 end

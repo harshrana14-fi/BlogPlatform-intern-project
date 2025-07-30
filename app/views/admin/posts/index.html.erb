@@ -1,0 +1,27 @@
+<h1>All Posts</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>Title</th>
+      <th>User</th>
+      <th>Created At</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @posts.each do |post| %>
+      <tr>
+  <td><%= post.title %></td>
+  <td><%= post.user.email %></td>
+  <td><%= post.created_at.strftime("%Y-%m-%d %H:%M") %></td>
+  <td>
+    <%= button_to admin_post_path(post), method: :delete, data: { confirm: "Are you sure?" }, class: "action-btn btn-delete" do %>
+      <i class="fas fa-trash"></i> Delete
+    <% end %>
+  </td>
+</tr>
+
+    <% end %>
+  </tbody>
+</table>
