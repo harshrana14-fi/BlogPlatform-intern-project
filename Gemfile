@@ -18,7 +18,7 @@ gem "stimulus-rails"
 gem "jbuilder"
 gem "devise"
 gem 'sidekiq'
-gem 'friendly_id', '~> 5.4.0'
+gem 'friendly_id', '~> 5.5.1'
 
 
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
