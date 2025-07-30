@@ -17,8 +17,8 @@ gem "stimulus-rails"
 # Build JSON APIs with ease [https://github.com/rails/jbuilder]
 gem "jbuilder"
 gem "devise"
-gem 'sidekiq'
-gem 'friendly_id', '~> 5.4.0'
+gem "sidekiq"
+gem "friendly_id", "~> 5.4.0"
 
 
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]

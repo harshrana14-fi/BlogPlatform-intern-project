@@ -11,7 +11,7 @@ Rails.application.routes.draw do
   end
 
   namespace :api do
-    resources :posts, only: [:index, :show]
+    resources :posts, only: [ :index, :show ]
   end
 
   # Your custom routes
@@ -22,7 +22,7 @@ Rails.application.routes.draw do
 
   # Posts and nested comments routes
   resources :posts do
-    resources :comments, only: [:create]
+    resources :comments, only: [ :create ]
   end
 
   # Health check

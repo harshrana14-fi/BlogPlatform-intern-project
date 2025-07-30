@@ -1,6 +1,6 @@
 class PostsController < ApplicationController
-  before_action :authenticate_user!, except: [:index, :show]
-  before_action :set_post, only: [:edit, :update, :destroy, :show]
+  before_action :authenticate_user!, except: [ :index, :show ]
+  before_action :set_post, only: [ :edit, :update, :destroy, :show ]
 
   def index
     @posts = Post.where(status: "published")
@@ -44,7 +44,6 @@ class PostsController < ApplicationController
   def destroy
     @post.destroy
     redirect_to dashboard_path, notice: "Post was successfully deleted."
-
   end
 
   def show
