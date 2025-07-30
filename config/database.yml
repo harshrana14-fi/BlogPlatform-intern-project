@@ -19,5 +19,5 @@ production:
   <<: *default
   database: blog_platform_production
   username: blog_platform
-  password: <%= ENV['BLOG_PLATFORM_DATABASE_PASSWORD'] 
-    url: <%= ENV['DATABASE_URL'] %>
+  password: <%= ENV['BLOG_PLATFORM_DATABASE_PASSWORD'] %>
+  url: <%= ENV['DATABASE_URL'] %>

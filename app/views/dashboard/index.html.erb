@@ -75,16 +75,27 @@
       box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
     }
 
-    .logout-btn {
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      color: white;
-      border: 2px solid transparent;
-    }
+    .logout-form {
+  display: inline;
+}
 
-    .logout-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 35px rgba(102, 126, 234, 0.4);
-    }
+.logout-btn {
+  background-color: #f8f9ff;
+  border: 2px solid #6c63ff;
+  border-radius: 999px;
+  padding: 10px 20px;
+  color: #6c63ff;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.logout-btn:hover {
+  background-color: #6c63ff;
+  color: white;
+}
+
 
     /* Main Container */
     .dashboard-container {
@@ -614,7 +625,9 @@
   <%= link_to "BlogPlatform", root_path, class: "logo" %>
   <div class="nav-links">
     <%= link_to "Profile", edit_user_registration_path, class: "profile-btn" %>
-    <%= link_to "Logout", destroy_user_session_path, method: :delete, class: "logout-btn" %>
+    <%= button_to "Log Out", destroy_user_session_path, method: :delete, class: "logout-btn", form: { class: "logout-form" } %>
+
+
   </div>
 </nav>
 
@@ -774,10 +787,10 @@
       <div class="empty-icon"><i class="fas fa-folder-open"></i></div>
       <h3 class="empty-title">No Posts Found</h3>
       <p class="empty-message">You haven’t published any posts yet.</p>
-      <%= link_to "Create Your First Post", new_post_path, class: "empty-cta" do %>
-        <i class="fas fa-plus"></i>
-        Create Post
-      <% end %>
+      <%= link_to new_post_path, class: "empty-cta" do %>
+  <i class="fas fa-plus"></i>
+  Create Post
+<% end %>
     </div>
   <% end %>
 </div>

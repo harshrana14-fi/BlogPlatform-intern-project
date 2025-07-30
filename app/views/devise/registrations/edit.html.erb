@@ -1,61 +1,704 @@
-<h2 style="text-align: center; margin-bottom: 30px;">✏️ Edit Your Account</h2>
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Edit Account - BlogPlatform</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-<div style="max-width: 600px; margin: auto; padding: 30px; background: #f8f8f8; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1);">
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow-x: hidden;
+      overflow-y: auto;
+      padding: 2rem 0;
+    }
 
-  <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
-    <%= render "devise/shared/error_messages", resource: resource %>
+    /* Animated background elements */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><radialGradient id="a" cx="50%" cy="50%"><stop offset="0%" stop-color="%23ffffff" stop-opacity="0.1"/><stop offset="100%" stop-color="%23ffffff" stop-opacity="0"/></radialGradient></defs><circle cx="200" cy="200" r="100" fill="url(%23a)"/><circle cx="800" cy="300" r="150" fill="url(%23a)"/><circle cx="400" cy="700" r="120" fill="url(%23a)"/></svg>') no-repeat center;
+      background-size: cover;
+      animation: float 20s ease-in-out infinite;
+      pointer-events: none;
+      z-index: -1;
+    }
 
-    <div class="form-group" style="margin-bottom: 20px;">
-      <%= f.label :email, style: "font-weight: bold;" %><br />
-      <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "form-control", style: "padding: 10px; width: 100%;" %>
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(180deg); }
+    }
+
+    /* Floating particles */
+    .particle {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: particleFloat 15s infinite linear;
+    }
+
+    .particle:nth-child(1) {
+      width: 20px;
+      height: 20px;
+      top: 20%;
+      left: 10%;
+      animation-delay: 0s;
+    }
+
+    .particle:nth-child(2) {
+      width: 15px;
+      height: 15px;
+      top: 60%;
+      left: 80%;
+      animation-delay: 5s;
+    }
+
+    .particle:nth-child(3) {
+      width: 25px;
+      height: 25px;
+      top: 80%;
+      left: 20%;
+      animation-delay: 10s;
+    }
+
+    @keyframes particleFloat {
+      0% {
+        transform: translateY(0px) translateX(0px) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100vh) translateX(50px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .back-to-dashboard {
+      position: absolute;
+      top: 2rem;
+      left: 2rem;
+      z-index: 1000;
+    }
+
+    .back-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: white;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 0.8rem 1.5rem;
+      border-radius: 50px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+
+    .back-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .account-container {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      max-width: 600px;
+      width: 90%;
+      padding: 3rem 2.5rem;
+      border-radius: 24px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15);
+      position: relative;
+      z-index: 10;
+      animation: slideInUp 0.8s ease-out;
+      margin: 0 auto;
+    }
+
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .brand-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .brand-logo {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+
+    .page-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .page-subtitle {
+      color: #666;
+      font-size: 1rem;
+      font-weight: 400;
+    }
+
+    .form-section {
+      margin-bottom: 2.5rem;
+    }
+
+    .section-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #e1e5e9, transparent);
+      margin: 2rem 0;
+      position: relative;
+    }
+
+    .section-divider::after {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 4px;
+      background: #667eea;
+      border-radius: 50%;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.6rem;
+      font-weight: 600;
+      color: #333;
+      font-size: 0.95rem;
+    }
+
+    .password-hint, .field-hint {
+      font-size: 0.85rem;
+      color: #999;
+      font-weight: 400;
+      margin-left: 0.5rem;
+    }
+
+    .input-wrapper {
+      position: relative;
+    }
+
+    .form-group input[type="email"],
+    .form-group input[type="password"] {
+      width: 100%;
+      padding: 1rem 1rem 1rem 3rem;
+      border: 2px solid #e1e5e9;
+      border-radius: 12px;
+      font-size: 1rem;
+      background: #fafbfc;
+      transition: all 0.3s ease;
+      outline: none;
+    }
+
+    .form-group input[type="email"]:focus,
+    .form-group input[type="password"]:focus {
+      border-color: #667eea;
+      background: white;
+      box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+      transform: translateY(-1px);
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #999;
+      font-size: 1.1rem;
+      transition: color 0.3s ease;
+    }
+
+    .form-group input:focus + .input-icon {
+      color: #667eea;
+    }
+
+    .pending-email-notice {
+      background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+      border: 1px solid #ffc107;
+      color: #856404;
+      padding: 1rem;
+      border-radius: 12px;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.95rem;
+    }
+
+    .form-actions {
+      text-align: center;
+      margin: 2rem 0;
+    }
+
+    .save-btn {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: none;
+      color: white;
+      font-size: 1.1rem;
+      font-weight: 700;
+      padding: 1rem 2rem;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .save-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 35px rgba(102, 126, 234, 0.4);
+    }
+
+    .save-btn:active {
+      transform: translateY(0);
+    }
+
+    .danger-zone {
+      background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+      border: 1px solid #ef5350;
+      border-radius: 16px;
+      padding: 2rem;
+      margin-top: 2rem;
+      text-align: center;
+    }
+
+    .danger-zone h3 {
+      color: #c62828;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .danger-zone p {
+      color: #d32f2f;
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .delete-btn {
+      background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
+      border: none;
+      color: white;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 0.9rem 1.8rem;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .delete-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 35px rgba(244, 67, 54, 0.4);
+    }
+
+    .delete-btn:active {
+      transform: translateY(0);
+    }
+
+    .back-link {
+      text-align: center;
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #e1e5e9;
+    }
+
+    .back-link a {
+      color: #667eea;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .back-link a:hover {
+      color: #5a6fd8;
+      transform: translateY(-1px);
+    }
+
+    .back-link a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      transition: width 0.3s ease;
+    }
+
+    .back-link a:hover::after {
+      width: 100%;
+    }
+
+    /* Error messages styling */
+    .error-messages {
+      background: #fee;
+      color: #c33;
+      border: 1px solid #fcc;
+      padding: 1rem;
+      border-radius: 12px;
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    .error-messages h2 {
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+      color: #c33;
+    }
+
+    .error-messages ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+
+    .error-messages li {
+      margin-bottom: 0.25rem;
+    }
+
+    /* Loading animation for buttons */
+    .save-btn.loading, .delete-btn.loading {
+      pointer-events: none;
+      opacity: 0.8;
+    }
+
+    .save-btn.loading::after, .delete-btn.loading::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 20px;
+      height: 20px;
+      border: 2px solid transparent;
+      border-top: 2px solid white;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: translate(-50%, -50%) rotate(0deg); }
+      100% { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    /* Responsive design */
+    @media (max-width: 768px) {
+      .account-container {
+        padding: 2rem 1.5rem;
+        margin: 1rem;
+      }
+
+      .back-to-dashboard {
+        top: 1rem;
+        left: 1rem;
+      }
+
+      .page-title {
+        font-size: 1.6rem;
+      }
+
+      .danger-zone {
+        padding: 1.5rem;
+      }
+    }
+
+    /* Focus trap for accessibility */
+    .account-container:focus-within {
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Success animation */
+    @keyframes successPulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    .success-animation {
+      animation: successPulse 0.6s ease-in-out;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Floating particles -->
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+
+  <!-- Back to dashboard button -->
+  <div class="back-to-dashboard">
+    <%= link_to dashboard_path, class: "back-btn" do %>
+      <i class="fas fa-arrow-left"></i>
+      Back to Dashboard
+    <% end %>
+  </div>
+
+  <div class="account-container">
+    <div class="brand-header">
+      <div class="brand-logo">BlogPlatform</div>
+      <h1 class="page-title">
+        <i class="fas fa-user-edit"></i>
+        Edit Your Account
+      </h1>
+      <p class="page-subtitle">Update your account settings and preferences</p>
     </div>
 
-    <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
-      <div style="margin-bottom: 15px; color: #ff9800;">
-        ⚠️ Email change pending confirmation: <strong><%= resource.unconfirmed_email %></strong>
+    <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
+      <%= render "devise/shared/error_messages", resource: resource %>
+
+      <div class="form-section">
+        <div class="form-group">
+          <%= f.label :email, "Email Address" %>
+          <div class="input-wrapper">
+            <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
+            <i class="fas fa-envelope input-icon"></i>
+          </div>
+        </div>
+
+        <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
+          <div class="pending-email-notice">
+            <i class="fas fa-exclamation-triangle"></i>
+            <div>
+              <strong>Email change pending confirmation:</strong>
+              <br><%= resource.unconfirmed_email %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <div class="form-section">
+        <div class="form-group">
+          <%= f.label :password do %>
+            New Password
+            <span class="password-hint">(leave blank if you don't want to change it)</span>
+          <% end %>
+          <div class="input-wrapper">
+            <%= f.password_field :password, autocomplete: "new-password" %>
+            <i class="fas fa-lock input-icon"></i>
+          </div>
+          <% if @minimum_password_length %>
+            <small class="field-hint"><%= @minimum_password_length %> characters minimum</small>
+          <% end %>
+        </div>
+
+        <div class="form-group">
+          <%= f.label :password_confirmation, "Confirm New Password" %>
+          <div class="input-wrapper">
+            <%= f.password_field :password_confirmation, autocomplete: "new-password" %>
+            <i class="fas fa-lock input-icon"></i>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <%= f.label :current_password do %>
+            Current Password
+            <span class="field-hint">(required to save changes)</span>
+          <% end %>
+          <div class="input-wrapper">
+            <%= f.password_field :current_password, autocomplete: "current-password" %>
+            <i class="fas fa-key input-icon"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <%= f.submit "💾 Save Changes", class: "save-btn" %>
       </div>
     <% end %>
 
-    <hr>
+    <div class="danger-zone">
+      <h3>
+        <i class="fas fa-exclamation-triangle"></i>
+        Delete Account
+      </h3>
+      <p>Permanently delete your account and all associated data. This action cannot be undone.</p>
+      <%= button_to "🗑️ Delete My Account", registration_path(resource_name),
+            data: { confirm: "Are you absolutely sure you want to delete your account? This action cannot be undone!" },
+            method: :delete,
+            class: "delete-btn" %>
+    </div>
 
-    <div class="form-group" style="margin-bottom: 20px;">
-      <%= f.label :password, style: "font-weight: bold;" %><br />
-      <%= f.password_field :password, autocomplete: "new-password", class: "form-control", style: "padding: 10px; width: 100%;" %>
-      <% if @minimum_password_length %>
-        <small><%= @minimum_password_length %> characters minimum</small>
+    <div class="back-link">
+      <%= link_to dashboard_path do %>
+        <i class="fas fa-arrow-left"></i>
+        Back to Dashboard
       <% end %>
     </div>
-
-    <div class="form-group" style="margin-bottom: 20px;">
-      <%= f.label :password_confirmation, style: "font-weight: bold;" %><br />
-      <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "form-control", style: "padding: 10px; width: 100%;" %>
-    </div>
-
-    <div class="form-group" style="margin-bottom: 20px;">
-      <%= f.label :current_password, style: "font-weight: bold;" %><br />
-      <%= f.password_field :current_password, autocomplete: "current-password", class: "form-control", style: "padding: 10px; width: 100%;" %>
-      <small>We need your current password to save changes</small>
-    </div>
-
-    <div style="text-align: center; margin-top: 30px;">
-      <%= f.submit "💾 Save Changes", class: "btn btn-primary", style: "padding: 10px 25px; background-color: #4CAF50; color: white; border: none; border-radius: 5px;" %>
-    </div>
-  <% end %>
-
-  <hr style="margin: 40px 0;">
-
-  <div style="text-align: center;">
-    <h3 style="color: #c62828;">Delete Account</h3>
-    <p>Unhappy? You can permanently delete your account.</p>
-    <%= button_to "🗑️ Cancel My Account", registration_path(resource_name),
-          data: { confirm: "Are you sure you want to cancel your account?" },
-          method: :delete,
-          class: "btn btn-danger",
-          style: "background-color: #f44336; color: white; padding: 10px 20px; border: none; border-radius: 5px;" %>
   </div>
 
-  <div style="text-align: center; margin-top: 30px;">
-    <%= link_to "← Back to Dashboard", dashboard_path, style: "color: #1a73e8; text-decoration: none;" %>
-  </div>
+  <script>
+    // Add loading state to form submission
+    document.querySelector('form').addEventListener('submit', function(e) {
+      const submitBtn = this.querySelector('.save-btn');
+      submitBtn.classList.add('loading');
+      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving Changes...';
+    });
 
-</div>
+    // Add loading state to delete button
+    document.querySelector('.delete-btn').addEventListener('click', function(e) {
+      // Only add loading state if user confirms
+      setTimeout(() => {
+        if (confirm("Are you absolutely sure you want to delete your account? This action cannot be undone!")) {
+          this.classList.add('loading');
+          this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Deleting Account...';
+        }
+      }, 10);
+    });
+
+    // Enhanced input interactions
+    document.querySelectorAll('input[type="email"], input[type="password"]').forEach(input => {
+      input.addEventListener('focus', function() {
+        this.parentNode.parentNode.classList.add('focused');
+      });
+      
+      input.addEventListener('blur', function() {
+        this.parentNode.parentNode.classList.remove('focused');
+      });
+    });
+
+    // Password confirmation validation
+    const passwordField = document.querySelector('input[name="user[password]"]');
+    const confirmationField = document.querySelector('input[name="user[password_confirmation]"]');
+
+    if (passwordField && confirmationField) {
+      confirmationField.addEventListener('input', function() {
+        if (passwordField.value && this.value) {
+          if (passwordField.value !== this.value) {
+            this.style.borderColor = '#f44336';
+          } else {
+            this.style.borderColor = '#4caf50';
+          }
+        }
+      });
+    }
+
+    // Smooth animations for interactions
+    document.querySelectorAll('.back-link a').forEach(link => {
+      link.addEventListener('mouseenter', function() {
+        this.style.transform = 'translateY(-1px)';
+      });
+      
+      link.addEventListener('mouseleave', function() {
+        this.style.transform = 'translateY(0)';
+      });
+    });
+
+    // Add subtle shake animation for invalid inputs
+    function shakeInput(input) {
+      input.style.animation = 'shake 0.5s ease-in-out';
+      setTimeout(() => {
+        input.style.animation = '';
+      }, 500);
+    }
+
+    // CSS for shake animation
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-5px); }
+        75% { transform: translateX(5px); }
+      }
+    `;
+    document.head.appendChild(style);
+
+    // Form validation with visual feedback
+    document.querySelector('form').addEventListener('submit', function(e) {
+      const currentPassword = this.querySelector('input[name="user[current_password]"]');
+      
+      if (!currentPassword.value) {
+        e.preventDefault();
+        shakeInput(currentPassword);
+        currentPassword.focus();
+        
+        // Show error message
+        const errorDiv = document.createElement('div');
+        errorDiv.className = 'error-messages';
+        errorDiv.innerHTML = '<p>Current password is required to save changes</p>';
+        this.insertBefore(errorDiv, this.firstChild);
+        
+        // Remove error after 5 seconds
+        setTimeout(() => {
+          errorDiv.remove();
+        }, 5000);
+        
+        return;
+      }
+    });
+
+    // Success animation on form submission
+    if (window.location.search.includes('updated=true')) {
+      document.querySelector('.account-container').classList.add('success-animation');
+    }
+  </script>
+</body>
+</html>
