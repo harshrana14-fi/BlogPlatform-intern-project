@@ -9,6 +9,5 @@ module Admin
   @post.destroy
   redirect_to admin_posts_path, notice: "Post deleted successfully."
 end
-
   end
 end

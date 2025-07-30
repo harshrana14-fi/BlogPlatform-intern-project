@@ -1,7 +1,7 @@
 module Admin
   class SessionsController < ApplicationController
-    skip_before_action :require_admin, only: [:new, :create, :destroy]
-    layout false, only: [:new]  # ✅ Disable layout just for the login page
+    skip_before_action :require_admin, only: [ :new, :create, :destroy ]
+    layout false, only: [ :new ]  # ✅ Disable layout just for the login page
 
     def new; end
 
